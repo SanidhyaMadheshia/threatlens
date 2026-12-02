@@ -1,0 +1,51 @@
+// CSS Module: class names are locally scoped, so this self-contained widget
+// can't collide with (or be overridden by) the global BEM layer.
+@use 'tools' as t;
+
+.card {
+  @include t.card;
+  padding: t.space(4) t.space(5);
+  display: flex;
+  flex-direction: column;
+  gap: t.space(1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--kpi-accent, var(--color-border));
+  }
+}
+
+.critical {
+  --kpi-accent: var(--color-critical);
+}
+
+.warning {
+  --kpi-accent: var(--color-warning);
+}
+
+.info {
+  --kpi-accent: var(--color-accent);
+}
+
+.label {
+  font-size: t.fs(sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.value {
+  font-size: t.fs(xxl);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  font-size: t.fs(xs);
+  color: var(--color-text-muted);
+}

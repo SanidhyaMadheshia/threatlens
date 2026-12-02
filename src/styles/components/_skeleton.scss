@@ -1,0 +1,28 @@
+@use '../tools' as t;
+
+.c-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: t.space(2);
+}
+
+.c-skeleton {
+  border-radius: t.radius(md);
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton) 0%,
+    var(--color-surface-2) 50%,
+    var(--color-skeleton) 100%
+  );
+  background-size: 200% 100%;
+  animation: c-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes c-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,103 @@
+@use '../tools' as t;
+
+.c-table {
+  @include t.card;
+  max-height: 68vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &__table {
+    table-layout: fixed;
+    min-width: 960px;
+    font-size: t.fs(sm);
+  }
+
+  &__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-surface-2);
+  }
+
+  &__th {
+    text-align: left;
+    padding: 0 t.space(3);
+    height: 44px;
+    font-size: t.fs(xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+    width: 13%;
+  }
+
+  &__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: t.space(1);
+    border: 0;
+    padding: 0;
+    background: none;
+    font-weight: inherit;
+    color: inherit;
+
+    &.is-active {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__sort-icon {
+    font-size: 10px;
+    opacity: 0.7;
+  }
+
+  &__row {
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+
+    &:hover {
+      background: var(--color-surface-2);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &--watched {
+      background: var(--color-highlight-bg);
+    }
+
+    &.is-selected {
+      box-shadow: inset 3px 0 0 var(--color-accent);
+    }
+  }
+
+  &__cell {
+    padding: 0 t.space(3);
+    @include t.truncate;
+
+    &--id {
+      font-family: var(--font-mono);
+      font-size: t.fs(xs);
+      width: 15%;
+    }
+
+    &--grow {
+      width: 30%;
+    }
+
+    &--date {
+      width: 10%;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-secondary);
+    }
+
+    &--badge {
+      width: 10%;
+    }
+  }
+
+  &__watch {
+    color: var(--color-warning);
+    margin-right: t.space(1);
+  }
+}

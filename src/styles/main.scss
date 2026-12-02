@@ -1,0 +1,28 @@
+// =============================================================================
+// ThreatLens global stylesheet - ITCSS layering, from generic/low specificity
+// to explicit/high specificity:
+//   1. settings   - tokens (no CSS output)
+//   2. tools      - functions & mixins (no CSS output)
+//   3. generic    - reset, custom properties (theme tokens -> CSS vars)
+//   4. elements   - bare HTML elements
+//   5. objects    - layout primitives (.o-*)
+//   6. components - UI blocks in BEM (.c-block__element--modifier)
+//   7. utilities  - overrides (.u-*)
+// Self-contained widgets (KpiCard, Toast) use CSS Modules instead; see README.
+// =============================================================================
+@use 'generic/custom-properties';
+@use 'generic/reset';
+@use 'elements/base';
+@use 'objects/layout';
+@use 'objects/app-shell';
+@use 'components/button';
+@use 'components/badge';
+@use 'components/form';
+@use 'components/skeleton';
+@use 'components/state';
+@use 'components/page-header';
+@use 'components/chart';
+@use 'components/table';
+@use 'components/drawer';
+@use 'components/sidebar';
+@use 'utilities/utilities';

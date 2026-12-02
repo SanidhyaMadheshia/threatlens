@@ -1,0 +1,117 @@
+@use '../tools' as t;
+
+.c-input {
+  width: 100%;
+  min-height: 38px;
+  padding: t.space(2) t.space(3);
+  border-radius: t.radius(md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-primary);
+  font-size: t.fs(sm);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-accent);
+  }
+}
+
+.c-filter-bar {
+  @include t.card;
+  display: grid;
+  gap: t.space(3);
+  padding: t.space(4);
+  grid-template-columns: 1fr;
+
+  @include t.mq(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include t.mq(lg) {
+    grid-template-columns: 2fr repeat(5, minmax(0, 1fr));
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: t.space(1);
+    min-width: 0;
+
+    &--search {
+      @include t.mq-down(lg) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__label {
+    font-size: t.fs(xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  &__footer {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: t.space(3);
+  }
+
+  &__count {
+    font-size: t.fs(sm);
+    color: var(--color-text-secondary);
+
+    strong {
+      color: var(--color-text-primary);
+    }
+  }
+}
+
+.c-watch-form {
+  @include t.card;
+  display: flex;
+  flex-direction: column;
+  gap: t.space(3);
+  padding: t.space(4);
+
+  &__input {
+    flex: 1 1 260px;
+    width: auto;
+  }
+}
+
+.c-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.space(2);
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: t.space(1);
+    padding: 2px 4px 2px t.space(3);
+    border-radius: t.radius(pill);
+    background: var(--color-highlight-bg);
+    color: var(--color-text-primary);
+    font-size: t.fs(sm);
+  }
+
+  &__remove {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+
+    &:hover {
+      color: var(--color-critical);
+    }
+  }
+}

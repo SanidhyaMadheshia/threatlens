@@ -1,0 +1,28 @@
+@use '../tools' as t;
+
+// App shell: sidebar + main. Collapses to top bar on mobile.
+.o-app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+
+  @include t.mq(lg) {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  &__sidebar {
+    position: sticky;
+    top: 0;
+    z-index: t.z(sticky);
+
+    @include t.mq(lg) {
+      height: 100vh;
+    }
+  }
+
+  &__main {
+    min-width: 0; // allow tables to scroll instead of blowing out the grid
+  }
+}

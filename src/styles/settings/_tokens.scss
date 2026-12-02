@@ -1,0 +1,102 @@
+// =============================================================================
+// SETTINGS - design tokens. No CSS output. Sass maps are the single source of
+// truth; generic/_custom-properties.scss maps them to CSS custom properties so
+// themes can be switched at runtime without recompiling.
+// =============================================================================
+
+$font-sans:
+  'Inter',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+$space: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+);
+
+$radius: (
+  sm: 4px,
+  md: 8px,
+  lg: 12px,
+  pill: 999px,
+);
+
+$font-size: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  md: 1rem,
+  lg: 1.25rem,
+  xl: 1.75rem,
+  xxl: 2.25rem,
+);
+
+$z: (
+  sticky: 10,
+  drawer: 100,
+  toast: 200,
+);
+
+$sidebar-width: 232px;
+$transition-fast: 120ms ease-out;
+$transition-base: 200ms ease-out;
+
+// Theme palettes. Dark is the default (SOC-style dashboards are used in dark rooms).
+// Chart series colour = categorical slot 1 (validated light/dark steps).
+$themes: (
+  dark: (
+    bg: #0f1115,
+    surface-1: #1a1a19,
+    surface-2: #23252b,
+    border: #33363d,
+    text-primary: #f0efec,
+    text-secondary: #c3c2b7,
+    text-muted: #8e8d86,
+    accent: #3987e5,
+    accent-contrast: #0b0b0b,
+    series-1: #3987e5,
+    grid: #2c2e33,
+    critical: #e66767,
+    warning: #d9a11c,
+    good: #0ca30c,
+    critical-bg: rgba(230, 103, 103, 0.14),
+    warning-bg: rgba(217, 161, 28, 0.14),
+    good-bg: rgba(12, 163, 12, 0.14),
+    highlight-bg: rgba(57, 135, 229, 0.14),
+    overlay: rgba(0, 0, 0, 0.6),
+    skeleton: #2a2c31,
+    shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+  ),
+  light: (
+    bg: #f4f4f2,
+    surface-1: #fcfcfb,
+    surface-2: #f0f0ee,
+    border: #dddcd8,
+    text-primary: #0b0b0b,
+    text-secondary: #52514e,
+    text-muted: #706f6a,
+    accent: #2a78d6,
+    accent-contrast: #ffffff,
+    series-1: #2a78d6,
+    grid: #e6e5e1,
+    critical: #c8312f,
+    warning: #a36a00,
+    good: #007300,
+    critical-bg: rgba(200, 49, 47, 0.1),
+    warning-bg: rgba(163, 106, 0, 0.1),
+    good-bg: rgba(0, 115, 0, 0.1),
+    highlight-bg: rgba(42, 120, 214, 0.1),
+    overlay: rgba(20, 20, 20, 0.45),
+    skeleton: #e4e3df,
+    shadow: 0 8px 32px rgba(0, 0, 0, 0.15),
+  ),
+);

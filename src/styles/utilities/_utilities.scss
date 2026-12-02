@@ -1,0 +1,15 @@
+@use '../tools' as t;
+
+// UTILITIES - single-purpose, highest specificity (!important by design).
+.u-visually-hidden {
+  @include t.visually-hidden;
+}
+
+.u-text-muted {
+  color: var(--color-text-secondary) !important;
+  font-size: t.fs(sm);
+}
+
+.u-mono {
+  font-family: var(--font-mono) !important;
+}

@@ -1,0 +1,21 @@
+@use '../tools' as t;
+
+.c-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: t.space(4);
+
+  &__subtitle {
+    margin-top: t.space(1);
+    color: var(--color-text-secondary);
+    font-size: t.fs(sm);
+    max-width: 70ch;
+  }
+
+  &__actions {
+    display: flex;
+    gap: t.space(2);
+  }
+}

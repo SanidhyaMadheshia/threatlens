@@ -1,0 +1,24 @@
+@use 'sass:map';
+@use '../settings' as s;
+
+// Map Sass theme maps -> CSS custom properties (runtime theming).
+@mixin theme-vars($name) {
+  @each $token, $value in map.get(s.$themes, $name) {
+    --color-#{$token}: #{$value};
+  }
+}
+
+:root {
+  @include theme-vars(dark);
+  color-scheme: dark;
+  --font-sans: #{s.$font-sans};
+  --font-mono: #{s.$font-mono};
+  --sidebar-width: #{s.$sidebar-width};
+  --shadow: #{map.get(s.$themes, dark, shadow)};
+}
+
+:root[data-theme='light'] {
+  @include theme-vars(light);
+  color-scheme: light;
+  --shadow: #{map.get(s.$themes, light, shadow)};
+}

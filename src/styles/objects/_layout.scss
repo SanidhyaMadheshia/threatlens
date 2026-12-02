@@ -1,0 +1,52 @@
+@use '../tools' as t;
+
+// OBJECTS - cosmetic-free layout primitives (o- prefix).
+.o-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: t.space(4);
+
+  @include t.mq(md) {
+    padding: t.space(6);
+  }
+}
+
+.o-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, #{t.space(4)});
+
+  &--lg {
+    --stack-gap: #{t.space(6)};
+  }
+}
+
+.o-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, #{t.space(2)});
+}
+
+.o-grid {
+  display: grid;
+  gap: t.space(4);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 220px), 100%), 1fr));
+
+  &--kpis {
+    --grid-min: 150px;
+  }
+
+  &--charts {
+    --grid-min: 320px;
+
+    @include t.mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.o-span-full {
+  grid-column: 1 / -1;
+}

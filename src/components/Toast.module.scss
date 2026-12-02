@@ -1,0 +1,77 @@
+// CSS Module: toasts render in a portal-like fixed layer on every page, so
+// scoping avoids any cascade interaction with page-level BEM blocks.
+@use 'tools' as t;
+
+.stack {
+  position: fixed;
+  right: t.space(4);
+  bottom: t.space(4);
+  z-index: t.z(toast);
+  display: flex;
+  flex-direction: column;
+  gap: t.space(2);
+  width: min(360px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  @include t.card;
+  pointer-events: auto;
+  box-shadow: var(--shadow);
+  padding: t.space(3) t.space(4);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: t.space(1) t.space(2);
+  border-left: 3px solid var(--color-accent);
+  animation: slide-in 220ms ease-out;
+}
+
+.watched {
+  border-left-color: var(--color-warning);
+}
+
+.eyebrow {
+  font-size: t.fs(xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  font-size: t.fs(sm);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--color-text-primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.meta {
+  grid-column: 1 / -1;
+  font-size: t.fs(xs);
+  color: var(--color-text-secondary);
+}
+
+.close {
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  padding: 0 t.space(1);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use '../settings' as s;
+
+/// Spacing scale lookup: space(4) -> 1rem
+@function space($key) {
+  @if not map.has-key(s.$space, $key) {
+    @error 'Unknown space key `#{$key}`';
+  }
+  @return map.get(s.$space, $key);
+}
+
+@function radius($key) {
+  @return map.get(s.$radius, $key);
+}
+
+@function fs($key) {
+  @return map.get(s.$font-size, $key);
+}
+
+@function z($key) {
+  @return map.get(s.$z, $key);
+}
